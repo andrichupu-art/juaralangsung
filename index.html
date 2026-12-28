@@ -144,11 +144,55 @@
     }
 
     .login-card > p {
-      margin: 12px 0 30px;
+      margin: 12px 0 24px;
       color: var(--muted);
       font-size: 15px;
       line-height: 1.65;
     }
+
+    .login-fields {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 0 16px;
+      border: 1px solid #e5eaee;
+      border-radius: 8px;
+      background: #f8fafb;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .field:focus-within {
+      border-color: #6dbce3;
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(8, 126, 194, 0.10);
+    }
+
+    .field svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      color: #45a9d9;
+      stroke-width: 1.8;
+    }
+
+    .field input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .field input::placeholder { color: #9aa6af; }
 
     .login-link {
       display: flex;
@@ -157,6 +201,7 @@
       width: 100%;
       min-height: 58px;
       padding: 0 18px 0 22px;
+      border: 0;
       border-radius: 8px;
       background: var(--navy);
       color: var(--white);
@@ -164,6 +209,8 @@
       font-weight: 700;
       letter-spacing: 0.055em;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
       transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
     }
 
@@ -287,14 +334,34 @@
   <main id="login">
     <section class="login-card" aria-labelledby="login-title">
       <h2 id="login-title">Masuk ke webmail</h2>
-      <p>Gunakan akun email perusahaan untuk melanjutkan ke halaman login.</p>
+      <p>Masukkan akun email perusahaan untuk melanjutkan.</p>
 
-      <a class="login-link" href="https://toscana.id.rapidplex.com:2096/" rel="noopener" aria-label="Buka halaman login webmail">
-        <span>LOGIN WEBMAIL</span>
-        <span aria-hidden="true">→</span>
-      </a>
+      <form id="webmail-form" action="https://toscana.id.rapidplex.com:2096/login/" method="post">
+        <div class="login-fields">
+          <label class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+            <input id="email" name="user" type="email" autocomplete="username" placeholder="nama@juaraind.com" aria-label="Alamat email" required>
+          </label>
 
-      <div class="secure-note">Koneksi dialihkan ke webmail resmi perusahaan</div>
+          <label class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <input id="password" name="pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+          </label>
+        </div>
+
+        <button class="login-link" type="submit">
+          <span>LOGIN WEBMAIL</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="secure-note">Koneksi aman menuju webmail resmi perusahaan</div>
     </section>
   </main>
 </body>

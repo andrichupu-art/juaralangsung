@@ -120,20 +120,100 @@
     }
 
     main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: grid;
       place-items: center;
       min-height: 100dvh;
       padding: 32px clamp(24px, 7vw, 96px);
+      background:
+        repeating-linear-gradient(0deg, rgba(8, 126, 194, 0.025) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(90deg, rgba(8, 126, 194, 0.025) 0 1px, transparent 1px 34px),
+        radial-gradient(ellipse at 52% 48%, rgba(255, 255, 255, 0.78), transparent 52%),
+        radial-gradient(ellipse at 88% 14%, rgba(24, 191, 193, 0.25), transparent 36%),
+        radial-gradient(ellipse at 8% 88%, rgba(8, 126, 194, 0.18), transparent 40%),
+        linear-gradient(145deg, #eef8fb 0%, #deeff5 100%);
+    }
+
+    main::before,
+    main::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    main::before {
+      top: -190px;
+      right: -170px;
+      width: 430px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(8, 126, 194, 0.17);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 36px rgba(8, 126, 194, 0.045),
+        0 0 0 88px rgba(8, 126, 194, 0.032);
+    }
+
+    main::after {
+      bottom: 8%;
+      left: 7%;
+      width: 150px;
+      height: 150px;
+      opacity: 0.72;
+      background-image: radial-gradient(#318ca8 1.15px, transparent 1.15px);
+      background-size: 13px 13px;
+      mask-image: radial-gradient(circle, #000 30%, transparent 72%);
     }
 
     .login-card {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
       width: min(100%, 440px);
       padding: clamp(34px, 5vw, 52px);
-      border: 0;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 20px 60px rgba(17, 137, 190, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 32px 80px rgba(26, 91, 119, 0.15),
+        0 4px 14px rgba(26, 91, 119, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
       animation: enter 600ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #19b99c, #087ec2 65%, rgba(8, 126, 194, 0.08));
+    }
+
+    .login-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: #397987;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .login-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: #19b99c;
+      box-shadow: 0 0 0 4px rgba(25, 185, 156, 0.12);
+      transform: rotate(45deg);
     }
 
     .login-card h2 {
@@ -160,11 +240,11 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      min-height: 58px;
-      padding: 0 16px;
-      border: 1px solid #e5eaee;
-      border-radius: 8px;
-      background: #f8fafb;
+      min-height: 60px;
+      padding: 0 15px;
+      border: 1px solid #e1eaf0;
+      border-radius: 11px;
+      background: linear-gradient(110deg, #f8fbfd, #f5f9fb);
       transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
     }
 
@@ -175,10 +255,13 @@
     }
 
     .field svg {
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
       flex: 0 0 auto;
-      color: #45a9d9;
+      padding: 5px;
+      border-radius: 8px;
+      background: rgba(8, 126, 194, 0.08);
+      color: #248fb9;
       stroke-width: 1.8;
     }
 
@@ -202,8 +285,8 @@
       min-height: 58px;
       padding: 0 18px 0 22px;
       border: 0;
-      border-radius: 8px;
-      background: var(--navy);
+      border-radius: 10px;
+      background: linear-gradient(105deg, #087ec2, #0789c8);
       color: var(--white);
       font-size: 15px;
       font-weight: 700;
@@ -284,7 +367,7 @@
       body {
         grid-template-columns: 1fr;
         grid-template-rows: auto 1fr;
-        background: var(--white);
+        background: var(--paper);
       }
 
       .brand-panel {
@@ -306,12 +389,22 @@
         min-height: calc(100dvh - 260px);
         align-items: start;
         padding: 24px 20px calc(32px + env(safe-area-inset-bottom));
-        background: var(--paper);
       }
 
       .login-card {
         margin-top: -18px;
         padding: 30px 24px;
+      }
+
+      main::before {
+        top: -230px;
+        right: -230px;
+      }
+
+      main::after {
+        bottom: 5%;
+        left: auto;
+        right: 3%;
       }
     }
   </style>
@@ -333,6 +426,7 @@
 
   <main id="login">
     <section class="login-card" aria-labelledby="login-title">
+      <span class="login-kicker">Portal email perusahaan</span>
       <h2 id="login-title">Masuk ke webmail</h2>
       <p>Masukkan akun email perusahaan untuk melanjutkan.</p>
 

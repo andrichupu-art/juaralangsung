@@ -1,47 +1,301 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Minta browser memvalidasi ulang halaman pada setiap reload. -->
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2026.12.28.1730">
-<meta name="robots" content="noindex, nofollow">
-<title>Selamat Datang - Email PT. Juara</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr;
-    text-align: center; background: #fff; color: #222736;
-  }
-  header, main { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px; }
-  header { background: linear-gradient(135deg, #38a0ee 0%, #338beb 60%, #3dab64 100%); color: #fff; }
-  h1 { font-size: clamp(28px, 3.5vw, 40px); }
-  header p { margin-top: 14px; font-size: 16px; line-height: 1.6; }
-  h2 { font-size: 26px; }
-  main p { margin-top: 10px; font-size: 14px; color: #5f6677; }
-  a { display: block; width: 100%; max-width: 360px; margin-top: 32px; padding: 17px; border-radius: 10px; background: #2b74b3; color: #fff; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
-  a:hover { background: #246398; }
-  a:focus-visible { outline: 3px solid #38a0ee; outline-offset: 3px; }
-  small { margin-top: 20px; font-size: 12px; color: #5f6677; }
-  @media (max-width: 720px) {
-    body { grid-template-columns: 1fr; grid-template-rows: minmax(240px, 40dvh) 1fr; }
-    main { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portal akses resmi webmail PT. Juara">
+  <meta name="theme-color" content="#15304a">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="app-version" content="2026.12.28.1812">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Webmail PT. Juara</title>
+  <link rel="icon" href="assets/logo-juara.png">
+  <style>
+    :root {
+      --navy: #087ec2;
+      --navy-deep: #087fc6;
+      --gold: #19c59a;
+      --paper: #f7fbfd;
+      --white: #ffffff;
+      --ink: #17212b;
+      --muted: #67727d;
+      --line: #dde3e7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(300px, 46%) minmax(380px, 54%);
+      font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .brand-panel {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: clamp(28px, 5vw, 72px);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.12), transparent 24%),
+        linear-gradient(135deg, #087fc6 0%, #159ae2 64%, #18bfc1 100%);
+    }
+
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -310px;
+      bottom: -300px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 72px rgba(255, 255, 255, 0.025), 0 0 0 144px rgba(255, 255, 255, 0.018);
+    }
+
+    .brand-mark {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: clamp(30px, 5vh, 64px);
+      width: min(260px, 58%);
+      height: auto;
+      transform: translateX(-50%);
+      filter: brightness(0) invert(1) drop-shadow(0 10px 20px rgba(8, 100, 140, 0.18));
+    }
+
+    .brand-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0;
+      padding: 48px 0 110px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy h1 {
+      max-width: 440px;
+      margin-inline: auto;
+      margin: 0;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .brand-copy p {
+      max-width: 430px;
+      margin: 22px auto 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .domain {
+      position: relative;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    main {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: 32px clamp(24px, 7vw, 96px);
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+      padding: clamp(34px, 5vw, 52px);
+      border: 0;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 20px 60px rgba(17, 137, 190, 0.10);
+      animation: enter 600ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .login-card h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .login-card > p {
+      margin: 12px 0 30px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .login-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 58px;
+      padding: 0 18px 0 22px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      text-decoration: none;
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .login-link span:last-child {
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 180ms ease;
+    }
+
+    .login-link:hover {
+      background: #0a91d1;
+      box-shadow: 0 10px 24px rgba(8, 126, 194, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .login-link:hover span:last-child { transform: translateX(3px); }
+
+    .login-link:active { transform: translateY(0) scale(0.99); }
+
+    .login-link:focus-visible,
+    .skip-link:focus-visible {
+      outline: 3px solid rgba(196, 162, 74, 0.65);
+      outline-offset: 4px;
+    }
+
+    .secure-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .secure-note::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #18bfc1;
+      box-shadow: 0 0 0 3px rgba(24, 191, 193, 0.12);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus { top: 16px; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-card { animation: none; }
+      .login-link, .login-link span:last-child { transition: none; }
+    }
+
+    @media (max-width: 820px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        background: var(--white);
+      }
+
+      .brand-panel {
+        min-height: 260px;
+        padding: 24px;
+      }
+
+      .brand-mark { width: 190px; bottom: 18px; }
+
+      .brand-copy { padding: 8px 0 68px; }
+
+      .brand-copy .eyebrow { margin-bottom: 10px; font-size: 10px; }
+
+      .brand-copy h1 { max-width: 330px; font-size: clamp(32px, 9vw, 44px); }
+      .brand-copy p { display: none; }
+      .domain { display: none; }
+
+      main {
+        min-height: calc(100dvh - 260px);
+        align-items: start;
+        padding: 24px 20px calc(32px + env(safe-area-inset-bottom));
+        background: var(--paper);
+      }
+
+      .login-card {
+        margin-top: -18px;
+        padding: 30px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <h1>Selamat Datang</h1>
-  <p>Email PT. Juara<br>juaraind.com</p>
-</header>
-<main>
-  <h2>Masuk</h2>
-  <p>Tekan tombol di bawah untuk membuka webmail.</p>
-  <a href="https://toscana.id.rapidplex.com:2096/">LOGIN</a>
-</main>
+  <a class="skip-link" href="#login">Lewati ke akses login</a>
+
+  <aside class="brand-panel" aria-label="Identitas PT. Juara">
+    <img class="brand-mark" src="assets/logo-juara.png" alt="PT. Juara Devisa Negara">
+
+    <div class="brand-copy">
+      <span class="eyebrow">Portal Email Perusahaan</span>
+      <h1>Akses email dengan aman.</h1>
+      <p>Masuk ke webmail resmi PT. Juara untuk mengelola komunikasi kerja Anda.</p>
+    </div>
+
+    <span class="domain">juaraind.com</span>
+  </aside>
+
+  <main id="login">
+    <section class="login-card" aria-labelledby="login-title">
+      <h2 id="login-title">Masuk ke webmail</h2>
+      <p>Gunakan akun email perusahaan untuk melanjutkan ke halaman login.</p>
+
+      <a class="login-link" href="https://toscana.id.rapidplex.com:2096/" rel="noopener" aria-label="Buka halaman login webmail">
+        <span>LOGIN WEBMAIL</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <div class="secure-note">Koneksi dialihkan ke webmail resmi perusahaan</div>
+    </section>
+  </main>
 </body>
 </html>
